@@ -1,4 +1,4 @@
-raw/
+raw
 data/emea/train.tsv
 *-ckpt/
 nllb-600m-emea/

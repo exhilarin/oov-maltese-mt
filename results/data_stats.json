@@ -1,0 +1,40 @@
+{
+ "raw": 989913,
+ "distinct": 324788,
+ "medicines": 612,
+ "kept": 592922,
+ "dropped": {
+  "identical source and target (untranslated)": 141153,
+  "no Maltese evidence on the Maltese side (untranslated)": 27274,
+  "character length ratio outside 0.6-2.2 (misaligned)": 45493,
+  "numbers differ between sides (misaligned / page numbers)": 58713,
+  "fewer than 3 English words (headers, numbers)": 124136,
+  "longer than 150 words": 202,
+  "Maltese letters on the English side": 20
+ },
+ "splits": {
+  "train": {
+   "rows_before_dedup": 517620,
+   "unique": 173960,
+   "medicines": 522,
+   "used": 173960
+  },
+  "dev": {
+   "rows_before_dedup": 24476,
+   "unique": 11038,
+   "medicines": 30,
+   "leaked_into_train_removed": 3861,
+   "unseen": 7177,
+   "used": 1000
+  },
+  "test": {
+   "rows_before_dedup": 50826,
+   "unique": 21308,
+   "medicines": 60,
+   "leaked_into_train_removed": 7506,
+   "unseen": 13802,
+   "used": 2000
+  }
+ },
+ "ntrex": 1997
+}

@@ -1,7 +1,7 @@
 """Build the Maltese->English data: EMEA (cleaned, split by medicine) + NTREX-128 (news).
 Every dropped row is counted with its reason -> results/data_stats.md.
 usage: python src/prepare_data.py [--raw raw/]   (downloads ~46 MB from OPUS on first run)"""
-import argparse, collections, gzip, io, os, random, re, sys, urllib.request, zipfile
+import argparse, collections, gzip, io, json, os, random, re, sys, urllib.request, zipfile
 
 sys.path.insert(0, os.path.dirname(__file__))
 from common import EMEA_MOSES, EMEA_XML, NTREX, clean_en, clean_mt, write_tsv
@@ -133,4 +133,7 @@ for s in ("train", "dev", "test"):
               f"{st.get('leaked_into_train_removed', '-')} | {st.get('unseen', '-')} | {len(split[s]):,} |")
 md += ["", f"NTREX-128 newstest2019 mlt->eng: {len(nm)} sentences (news; English is the original side).", ""]
 open("results/data_stats.md", "w").write("\n".join(md))
+json.dump({"raw": n, "distinct": uniq_raw, "medicines": len(set(prod)), "kept": len(rows), "dropped": dict(drop),
+           "splits": {s: dict(stats[s], used=len(split[s])) for s in split}, "ntrex": len(nm)},
+          open("results/data_stats.json", "w"), indent=1)
 print("\n".join(md))
