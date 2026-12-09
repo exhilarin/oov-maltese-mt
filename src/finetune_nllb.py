@@ -54,14 +54,16 @@ def metrics(p):
 
 args = Seq2SeqTrainingArguments(
     output_dir=a.out + "-ckpt", max_steps=a.steps, per_device_train_batch_size=a.batch, per_device_eval_batch_size=32,
-    warmup_steps=200, lr_scheduler_type="linear", fp16=torch.cuda.is_available(), gradient_checkpointing=True,
+    warmup_steps=200, lr_scheduler_type="linear", fp16=torch.cuda.is_available(),
     eval_strategy="steps", eval_steps=a.eval_every, save_steps=a.eval_every, save_total_limit=1,
     load_best_model_at_end=True, metric_for_best_model="chrf", greater_is_better=True,
-    predict_with_generate=True, logging_steps=50, report_to=[], seed=a.seed, label_smoothing_factor=0.1)
+    predict_with_generate=True, logging_steps=50, report_to=[], seed=a.seed)
+# no label smoothing and no model in the collator: the model shifts the labels itself (transformers 5 rejects
+# decoder_input_ids from the collator together with its own decoder embeddings)
 # Adafactor: optimizer state ~1/4 of AdamW, so a 600M model trains on a 16 GB T4
 opt = Adafactor(model.parameters(), lr=a.lr, scale_parameter=False, relative_step=False, warmup_init=False)
 trainer = Seq2SeqTrainer(model=model, args=args, train_dataset=tr, eval_dataset=dv, processing_class=tok,
-                         data_collator=DataCollatorForSeq2Seq(tok, model=model), compute_metrics=metrics,
+                         data_collator=DataCollatorForSeq2Seq(tok), compute_metrics=metrics,
                          optimizers=(opt, None))
 trainer.train()
 trainer.save_model(a.out); tok.save_pretrained(a.out)
