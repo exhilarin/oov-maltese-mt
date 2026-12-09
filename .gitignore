@@ -1,0 +1,6 @@
+raw/
+data/emea/train.tsv
+*-ckpt/
+nllb-600m-emea/
+__pycache__/
+results.zip
