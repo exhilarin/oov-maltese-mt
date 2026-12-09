@@ -1,0 +1,12 @@
+{
+ "model": "facebook/nllb-200-distilled-600M",
+ "revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+ "set": "ntrex",
+ "segments": 1997,
+ "beams": 4,
+ "dtype": "float16",
+ "seconds": 133.5,
+ "sent_per_sec": 14.96,
+ "hardware": "Tesla T4",
+ "params_M": 615
+}

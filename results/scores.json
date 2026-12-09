@@ -1,0 +1,125 @@
+{
+ "nllb-200-distilled-1.3B__emea": {
+  "exact_long": 4.0,
+  "bleu": 58.73,
+  "chrf": 75.52,
+  "comet": 82.87,
+  "neg_kept": 93.4,
+  "neg_invented": 2.6,
+  "sent_per_sec": 7.01,
+  "params_M": 1371,
+  "revision": "7be3e24664b38ce1cac29b8aeed6911aa0cf0576",
+  "hardware": "Tesla T4"
+ },
+ "nllb-200-distilled-600M__emea": {
+  "exact_long": 1.5,
+  "bleu": 53.64,
+  "chrf": 72.41,
+  "comet": 81.54,
+  "neg_kept": 92.6,
+  "neg_invented": 1.9,
+  "sent_per_sec": 13.34,
+  "params_M": 615,
+  "revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+  "hardware": "Tesla T4"
+ },
+ "nllb-600m-emea__emea": {
+  "exact_long": 4.0,
+  "bleu": 61.6,
+  "chrf": 77.32,
+  "comet": 84.48,
+  "neg_kept": 94.0,
+  "neg_invented": 1.4,
+  "sent_per_sec": 13.12,
+  "params_M": 615,
+  "revision": "local",
+  "hardware": "Tesla T4",
+  "p_better_than_base": 1.0
+ },
+ "opus-mt-mt-en__emea": {
+  "exact_long": 12.3,
+  "bleu": 72.31,
+  "chrf": 83.93,
+  "comet": 86.21,
+  "neg_kept": 95.7,
+  "neg_invented": 0.9,
+  "sent_per_sec": 39.46,
+  "params_M": 73,
+  "revision": "cb8bd173e246046db9504ac6d74f70a7e61b7ad2",
+  "hardware": "Tesla T4"
+ },
+ "nllb-200-distilled-1.3B__ntrex": {
+  "exact_long": 1.3,
+  "bleu": 52.83,
+  "chrf": 71.91,
+  "comet": 81.65,
+  "neg_kept": 94.6,
+  "neg_invented": 2.7,
+  "sent_per_sec": 8.86,
+  "params_M": 1371,
+  "revision": "7be3e24664b38ce1cac29b8aeed6911aa0cf0576",
+  "hardware": "Tesla T4"
+ },
+ "nllb-200-distilled-600M__ntrex": {
+  "exact_long": 0.6,
+  "bleu": 47.89,
+  "chrf": 68.83,
+  "comet": 79.67,
+  "neg_kept": 92.1,
+  "neg_invented": 3.2,
+  "sent_per_sec": 14.96,
+  "params_M": 615,
+  "revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+  "hardware": "Tesla T4"
+ },
+ "nllb-600m-emea__ntrex": {
+  "exact_long": 0.4,
+  "bleu": 42.98,
+  "chrf": 65.72,
+  "comet": 78.03,
+  "neg_kept": 92.4,
+  "neg_invented": 3.2,
+  "sent_per_sec": 13.44,
+  "params_M": 615,
+  "revision": "local",
+  "hardware": "Tesla T4",
+  "p_better_than_base": 0.0
+ },
+ "opus-mt-mt-en__ntrex": {
+  "exact_long": 0.0,
+  "bleu": 33.67,
+  "chrf": 62.19,
+  "comet": 73.64,
+  "neg_kept": 96.2,
+  "neg_invented": 4.8,
+  "sent_per_sec": 23.12,
+  "params_M": 73,
+  "revision": "cb8bd173e246046db9504ac6d74f70a7e61b7ad2",
+  "hardware": "Tesla T4"
+ },
+ "madlad400-3b-mt__neg": {
+  "pair_acc": 85.7,
+  "neg_dropped": 2.0,
+  "neg_on_positive": 12.7
+ },
+ "nllb-200-distilled-1.3B__neg": {
+  "pair_acc": 93.0,
+  "neg_dropped": 2.3,
+  "neg_on_positive": 4.7
+ },
+ "nllb-200-distilled-600M__neg": {
+  "pair_acc": 96.0,
+  "neg_dropped": 2.3,
+  "neg_on_positive": 2.0
+ },
+ "nllb-600m-emea__neg": {
+  "pair_acc": 97.7,
+  "neg_dropped": 1.7,
+  "neg_on_positive": 1.7
+ },
+ "opus-mt-mt-en__neg": {
+  "pair_acc": 97.3,
+  "neg_dropped": 1.3,
+  "neg_on_positive": 1.3
+ }
+}

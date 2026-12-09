@@ -1,0 +1,12 @@
+{
+ "model": "nllb-600m-emea",
+ "revision": "local",
+ "set": "neg",
+ "segments": 600,
+ "beams": 4,
+ "dtype": "float16",
+ "seconds": 38.1,
+ "sent_per_sec": 15.76,
+ "hardware": "Tesla T4",
+ "params_M": 615
+}

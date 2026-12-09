@@ -1,0 +1,12 @@
+{
+ "model": "google/madlad400-3b-mt",
+ "revision": "fa184c675da0b5c9e1c8694fccd4e12e2d422094",
+ "set": "neg",
+ "segments": 600,
+ "beams": 4,
+ "dtype": "float32",
+ "seconds": 470.1,
+ "sent_per_sec": 1.28,
+ "hardware": "Tesla T4",
+ "params_M": 2940
+}
