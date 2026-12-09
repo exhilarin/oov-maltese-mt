@@ -31,6 +31,12 @@ def neg_stats(rows):
     return 100 * kept, 100 * invented, len(pos)
 
 
+def exact_long(rows, min_words=15):
+    """Share of long references reproduced character for character: a memorisation signal (test text seen in training)."""
+    long = [r for r in rows if len(r["ref"].split()) >= min_words]
+    return 100 * sum(r["hyp"].strip() == r["ref"].strip() for r in long) / max(1, len(long))
+
+
 def pair_stats(rows):
     by = {}
     for r in rows:
@@ -73,7 +79,8 @@ for s, title in SET_NAMES.items():
         sig = f"BLEU: `{bleu.get_signature()}` · chrF++: `{chrf.get_signature()}`"
         cm = comet(n, s)
         kept, inv, npos = neg_stats(rows)
-        res = {"bleu": round(b.score, 2), "chrf": round(c.score, 2), "comet": cm and round(100 * cm, 2),
+        ex = exact_long(rows)
+        res = {"exact_long": round(ex, 1), "bleu": round(b.score, 2), "chrf": round(c.score, 2), "comet": cm and round(100 * cm, 2),
                "neg_kept": round(kept, 1), "neg_invented": round(inv, 1), "sent_per_sec": meta["sent_per_sec"],
                "params_M": meta["params_M"], "revision": meta["revision"], "hardware": meta["hardware"]}
         if n in BASE_OF and load(BASE_OF[n], s):
@@ -81,9 +88,9 @@ for s, title in SET_NAMES.items():
         out[f"{n}__{s}"] = res
         tables["Ours" if n.startswith(OURS) else "Baselines"].append(
             f"| {meta['model']} | {meta['revision'][:8]} | {meta['params_M']} | {res['bleu']:.2f} | {res['chrf']:.2f} | "
-            f"{'-' if cm is None else f'{100 * cm:.2f}'} | {kept:.1f} | {inv:.1f} | {meta['sent_per_sec']} |")
+            f"{'-' if cm is None else f'{100 * cm:.2f}'} | {kept:.1f} | {inv:.1f} | {ex:.1f} | {meta['sent_per_sec']} |")
     head = ("| system | revision | params (M) | BLEU | chrF++ | COMET-22 | negation kept % | negation invented % "
-            "| sent/s (T4) |\n|---|---|---|---|---|---|---|---|---|")
+            "| exact copy of reference, ≥15 words % | sent/s (T4) |\n|---|---|---|---|---|---|---|---|---|---|")
     for k, v in tables.items():
         if v: md += [f"### {k} · {title}", "", head, *v, ""]
 # negation minimal pairs
@@ -104,7 +111,9 @@ for n in names:
         if p is not None:
             md.append(f"Paired bootstrap (1,000 resamples, chrF++), {s}: {n} beats {BASE_OF[n]} in {100 * p:.1f} % of resamples.")
 md += ["", f"Signatures: {sig}", "COMET: Unbabel/wmt22-comet-da, ×100.",
-       "Negation cues (English): not, no, never, none, nobody, nothing, neither, nor, cannot, without, n't."]
+       "Negation cues (English): not, no, never, none, nobody, nothing, neither, nor, cannot, without, n't.",
+       "Exact copy: share of test references with ≥15 words that the output reproduces character for character "
+       "(a sign that the system saw the test text during training)."]
 open("results/scores.md", "w").write("\n".join(md) + "\n")
 json.dump(out, open("results/scores.json", "w"), indent=1)
 print("\n".join(md))
