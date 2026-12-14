@@ -1,0 +1,26 @@
+{
+ "model": "facebook/nllb-200-distilled-600M",
+ "revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+ "direction": "mt-tr",
+ "codes": [
+  "mlt_Latn",
+  "tur_Latn"
+ ],
+ "pivot": "mlt_Latn -> eng_Latn -> tur_Latn",
+ "items": 500,
+ "num_beams": 4,
+ "max_new_tokens": 256,
+ "batch": 16,
+ "seed": 42,
+ "dtype": "float32",
+ "hardware": "Tesla T4",
+ "cpu": "x86_64",
+ "threads": 2,
+ "seconds": {
+  "direct": 83.3,
+  "pivot": 130.3
+ },
+ "torch": "2.14.1+cu130",
+ "transformers": "5.24.1",
+ "date": "2026-12-14T14:15"
+}

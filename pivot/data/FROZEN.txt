@@ -2,4 +2,5 @@ frozen 2026-12-14 before any system output
 source: NTREX-128 newstest2019 (mlt, tur, eng)
 usable rows 1989 of 1997, seed 42
 test.tsv 500 items sha256 369d5d89859bb3f8b7419728b049695f6c71fe17d4c1948f19c1478889e0e25c
-judge_dev.tsv 10 items (only these were used to write the judge prompt)
+judge_dev.tsv 10 items, reserved for judge-prompt design (not needed: the prompt was written before any output existed).
+A 3-item smoke test of the judge ran on test items; its judgments were deleted before the real run.

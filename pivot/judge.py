@@ -2,7 +2,7 @@
 Round 1: source + A + B, system names hidden, no reference.      -> A | B | tie | review
 Round 2: same item, A and B swapped (fresh session).               -> same choice = no position bias
 Round 3: round-1 order plus the human reference.                    -> conflict with round 1 = flag for review
-The A/B mapping is drawn per item (seed 42) and written to judge/<dir>.key.json, which the judge never sees;
+The A/B mapping is drawn per item (seed "42-<id>") and written to judge/<dir>.key.json, which the judge never sees;
 judgments in judge/<dir>.jsonl hold only letters. Resumable: finished (item, round) pairs are skipped.
 usage: python pivot/judge.py --dir mt-tr [--n 200] [--workers 8]"""
 import argparse, json, os, random, re, subprocess, sys, threading
@@ -51,12 +51,9 @@ def main():
     s, t = a.dir.split("-")
     rows = read_tsv(f"pivot/results/{a.dir}.tsv")[:a.n]
     key_p, out_p = f"pivot/judge/{a.dir}.key.json", f"pivot/judge/{a.dir}.jsonl"
-    if os.path.exists(key_p):
-        key = json.load(open(key_p))
-    else:
-        rng = random.Random(42)
-        key = {r["id"]: rng.choice([["direct", "pivot"], ["pivot", "direct"]]) for r in rows}
-        json.dump(key, open(key_p, "w"), indent=0)
+    # per-item seed: the mapping of an item does not depend on --n
+    key = {r["id"]: random.Random(f"42-{r['id']}").choice([["direct", "pivot"], ["pivot", "direct"]]) for r in rows}
+    json.dump(key, open(key_p, "w"), indent=0)
     done = set()
     if os.path.exists(out_p):
         done = {(j["id"], j["round"]) for j in map(json.loads, open(out_p))}

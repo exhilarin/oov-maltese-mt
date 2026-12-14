@@ -10,7 +10,8 @@ import glob, json, os, random, sys
 from collections import Counter
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
-from common import read_tsv, write_tsv
+from common import clean_mt, read_tsv, write_tsv
+import re
 import sacrebleu
 
 N_CAL = 40
@@ -119,16 +120,26 @@ def main():
         res = {"direct": metrics([r["direct"] for r in rows], refs), "pivot": metrics([r["pivot"] for r in rows], refs)}
         step1 = metrics([r["pivot_en"] for r in rows], [r["ref_en"] for r in rows])
         same = sum(r["direct"] == r["pivot"] for r in rows)
+        diag = None
+        if t == "mt":  # NLLB sometimes writes OPUS-tokenised Maltese ("il- ħalib", "ta '"): a surface artefact
+            split = lambda x: bool(re.search(r"\b\w+- \w|\w '", x))
+            diag = {k: dict(metrics([clean_mt(r[k]) for r in rows], refs),
+                            split_clitic_outputs=sum(split(r[k]) for r in rows)) for k in ("direct", "pivot")}
         boot = bootstrap(rows)
         final, js = judge_stats(d, rows)
         cal = calibration(d, rows, final) if final else None
         summary[d] = {"items": len(rows), "metrics": res, "pivot_step1_vs_english_original": step1,
-                      "identical_outputs": same, "direct_beats_pivot_chrF_bootstrap_%": boot, "judge": js,
+                      "identical_outputs": same, "maltese_detok_diagnostic": diag, "direct_beats_pivot_chrF_bootstrap_%": boot, "judge": js,
                       "calibration": cal, "run": meta}
         md += [f"## {LANG[s]} -> {LANG[t]} ({meta['codes'][0]} -> {meta['codes'][1]}), {len(rows)} frozen NTREX items", "",
                "| route | BLEU (floor) | chrF++ |", "|---|---|---|",
                f"| direct ({s}->{t}) | {res['direct']['BLEU']} | {res['direct']['chrF++']} |",
                f"| pivot ({s}->en->{t}) | {res['pivot']['BLEU']} | {res['pivot']['chrF++']} |", "",
+               *([f"* Diagnostic, not the official score: {diag['pivot']['split_clitic_outputs']} pivot vs "
+                  f"{diag['direct']['split_clitic_outputs']} direct outputs contain OPUS-style split clitics (`il- ħalib`). "
+                  f"After the same Maltese detokeniser as our first P4 (`src/common.py: clean_mt`): direct BLEU "
+                  f"{diag['direct']['BLEU']} / chrF++ {diag['direct']['chrF++']}, pivot BLEU {diag['pivot']['BLEU']} / "
+                  f"chrF++ {diag['pivot']['chrF++']}."] if diag else []),
                f"* Pivot step 1 ({s}->en) against the English original: BLEU {step1['BLEU']}, chrF++ {step1['chrF++']}.",
                f"* Identical direct and pivot outputs: {same}/{len(rows)}.",
                f"* Paired bootstrap (1,000 resamples, chrF++): direct beats pivot in {boot:.1f} % of resamples.",

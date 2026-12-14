@@ -1,0 +1,140 @@
+{
+ "mt-tr": {
+  "items": 500,
+  "metrics": {
+   "direct": {
+    "BLEU": 12.68,
+    "chrF++": 42.18
+   },
+   "pivot": {
+    "BLEU": 14.67,
+    "chrF++": 44.45
+   }
+  },
+  "pivot_step1_vs_english_original": {
+   "BLEU": 47.49,
+   "chrF++": 68.94
+  },
+  "identical_outputs": 23,
+  "maltese_detok_diagnostic": null,
+  "direct_beats_pivot_chrF_bootstrap_%": 0.0,
+  "judge": {
+   "r1_pivot": 121,
+   "position_consistent": 166,
+   "ref_conflict": 15,
+   "final_pivot": 112,
+   "r1_direct": 62,
+   "final_review": 32,
+   "final_direct": 47,
+   "r1_tie": 10,
+   "final_tie": 2,
+   "identical": 7,
+   "judged": 193
+  },
+  "calibration": {
+   "items": 40,
+   "status": "waiting for bilingual reviewer"
+  },
+  "run": {
+   "model": "facebook/nllb-200-distilled-600M",
+   "revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+   "direction": "mt-tr",
+   "codes": [
+    "mlt_Latn",
+    "tur_Latn"
+   ],
+   "pivot": "mlt_Latn -> eng_Latn -> tur_Latn",
+   "items": 500,
+   "num_beams": 4,
+   "max_new_tokens": 256,
+   "batch": 16,
+   "seed": 42,
+   "dtype": "float32",
+   "hardware": "Tesla T4",
+   "cpu": "x86_64",
+   "threads": 2,
+   "seconds": {
+    "direct": 83.3,
+    "pivot": 130.3
+   },
+   "torch": "2.14.1+cu130",
+   "transformers": "5.24.1",
+   "date": "2026-12-14T14:15"
+  }
+ },
+ "tr-mt": {
+  "items": 500,
+  "metrics": {
+   "direct": {
+    "BLEU": 13.14,
+    "chrF++": 41.81
+   },
+   "pivot": {
+    "BLEU": 12.81,
+    "chrF++": 43.77
+   }
+  },
+  "pivot_step1_vs_english_original": {
+   "BLEU": 29.17,
+   "chrF++": 55.17
+  },
+  "identical_outputs": 8,
+  "maltese_detok_diagnostic": {
+   "direct": {
+    "BLEU": 13.23,
+    "chrF++": 41.83,
+    "split_clitic_outputs": 36
+   },
+   "pivot": {
+    "BLEU": 14.65,
+    "chrF++": 44.27,
+    "split_clitic_outputs": 245
+   }
+  },
+  "direct_beats_pivot_chrF_bootstrap_%": 0.0,
+  "judge": {
+   "r1_pivot": 45,
+   "position_consistent": 66,
+   "ref_conflict": 7,
+   "final_review": 12,
+   "final_pivot": 41,
+   "r1_tie": 5,
+   "r1_direct": 24,
+   "final_direct": 21,
+   "r1_review": 1,
+   "final_tie": 1,
+   "identical": 2,
+   "judged": 75
+  },
+  "calibration": {
+   "items": 40,
+   "status": "waiting for bilingual reviewer"
+  },
+  "run": {
+   "model": "facebook/nllb-200-distilled-600M",
+   "revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+   "direction": "tr-mt",
+   "codes": [
+    "tur_Latn",
+    "mlt_Latn"
+   ],
+   "pivot": "tur_Latn -> eng_Latn -> mlt_Latn",
+   "items": 500,
+   "num_beams": 4,
+   "max_new_tokens": 256,
+   "batch": 16,
+   "seed": 42,
+   "dtype": "float32",
+   "hardware": "Tesla T4",
+   "cpu": "x86_64",
+   "threads": 2,
+   "seconds": {
+    "direct": 146.3,
+    "pivot": 158.5
+   },
+   "torch": "2.14.1+cu130",
+   "transformers": "5.24.1",
+   "date": "2026-12-14T14:20"
+  }
+ }
+}
