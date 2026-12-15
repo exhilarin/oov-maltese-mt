@@ -37,14 +37,14 @@
 * Paired bootstrap (1,000 resamples, chrF++): direct beats pivot in 0.0 % of resamples.
 * Run: facebook/nllb-200-distilled-600M @ f8d333a098, beam 4, seed 42, Tesla T4, 2026-12-14T14:20, seconds {'direct': 146.3, 'pivot': 158.5}.
 
-**LLM judge** (75 judged items + 2 identical = tie):
+**LLM judge** (198 judged items + 2 identical = tie):
 
 | | direct | pivot | tie | review |
 |---|---|---|---|---|
-| round 1 (blind) | 24 | 45 | 5 | 1 |
-| final (consistent and no reference conflict) | 21 | 41 | 1 | 12 |
+| round 1 (blind) | 64 | 121 | 11 | 2 |
+| final (consistent and no reference conflict) | 51 | 102 | 1 | 44 |
 
-* Position consistency (round 1 = round 2 after the swap): 66/75.
-* Reference conflicts (round 3 differs from round 1), flagged for bilingual review: 7/75.
+* Position consistency (round 1 = round 2 after the swap): 166/198.
+* Reference conflicts (round 3 differs from round 1), flagged for bilingual review: 27/198.
 
 **Calibration** (40 held-out items): waiting for bilingual reviewer - fill `pivot/calibration/tr-mt_review.tsv` (column `choice`: X, Y or tie).

@@ -93,18 +93,18 @@
   },
   "direct_beats_pivot_chrF_bootstrap_%": 0.0,
   "judge": {
-   "r1_pivot": 45,
-   "position_consistent": 66,
-   "ref_conflict": 7,
-   "final_review": 12,
-   "final_pivot": 41,
-   "r1_tie": 5,
-   "r1_direct": 24,
-   "final_direct": 21,
-   "r1_review": 1,
+   "r1_pivot": 121,
+   "position_consistent": 166,
+   "ref_conflict": 27,
+   "final_review": 44,
+   "final_pivot": 102,
+   "r1_tie": 11,
+   "r1_direct": 64,
+   "final_direct": 51,
+   "r1_review": 2,
    "final_tie": 1,
    "identical": 2,
-   "judged": 75
+   "judged": 198
   },
   "calibration": {
    "items": 40,

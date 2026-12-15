@@ -19,11 +19,15 @@ Headline: pivot beats direct on chrF++ in both directions (mt→tr 44.5 vs 42.2;
 prefers direct (13.1 vs 12.8) only because 245/500 pivot outputs use OPUS-style split clitics (`il- ħalib`); after
 detokenising, pivot also wins BLEU (14.7 vs 13.2), which is why BLEU is only the floor.
 
+LLM judge (200 items per direction, final = same winner in all 3 rounds): pivot wins in both directions,
+mt→tr 112 vs 47 (2 tie, 32 review), tr→mt 102 vs 51 (1 tie, 44 review). Position consistency 166/193 and 166/198;
+reference conflicts 15/193 and 27/198 go to human review.
+
 Run: `notebooks/run_pivot.ipynb` (Colab T4) → `python pivot/judge.py --dir mt-tr` → `python pivot/analyze.py`.
 
-**Status / limitations:** tr→mt judging is incomplete (to be resumed: `python pivot/judge.py --dir tr-mt`). Human
-calibration waits for a bilingual reviewer (`pivot/calibration/mt-tr_review.tsv`); nobody in the group speaks Maltese,
-so tr→mt cannot be human-calibrated. References were translated from English, which may favour the English pivot.
+**Status / limitations:** both directions are fully judged. Human calibration (Cohen's kappa) waits for a reviewer
+to fill `pivot/calibration/mt-tr_review.tsv` (Turkish outputs); nobody in the group speaks Maltese, so tr→mt cannot be
+human-calibrated (`tr-mt_review.tsv` is left for a Maltese speaker). References were translated from English, which may favour the English pivot.
 
 Earlier submission (Maltese → English medical MT, not allowed by the final brief): [docs/mt-en-medical.md](docs/mt-en-medical.md).
 Docs: [research notes](docs/research.md) · [results of the earlier work](docs/results.md) · [contributions](contributions/)
